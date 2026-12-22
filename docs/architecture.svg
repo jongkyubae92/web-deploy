@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" fill="#1f2937">
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#fff"/>
+<text x="40" y="52" font-size="28" font-weight="700">웹 서비스 배포 아키텍처</text>
+<text x="40" y="82" font-size="17" fill="#4b5563">AWS 서울 리전 (ap-northeast-2)</text>
+
+<rect x="40" y="215" width="230" height="110" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="155" y="260" font-size="20" font-weight="700" text-anchor="middle">외부 사용자</text>
+<text x="155" y="290" font-size="16" text-anchor="middle">브라우저, 0.0.0.0/0</text>
+<rect x="40" y="455" width="230" height="110" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="155" y="500" font-size="20" font-weight="700" text-anchor="middle">관리자 PC</text>
+<text x="155" y="530" font-size="16" text-anchor="middle">SSH 키 보관, 내 IP/32</text>
+
+<rect x="330" y="110" width="1130" height="640" rx="12" fill="none" stroke="#6b7280" stroke-width="2"/>
+<text x="350" y="142" font-size="18" font-weight="700" fill="#4b5563">AWS Cloud</text>
+<rect x="520" y="165" width="915" height="560" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="620" y="200" font-size="19" font-weight="700" fill="#6d28d9">VPC  10.0.0.0/16</text>
+
+<rect x="425" y="300" width="190" height="180" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="520" y="375" font-size="20" font-weight="700" text-anchor="middle">Internet</text>
+<text x="520" y="401" font-size="20" font-weight="700" text-anchor="middle">Gateway</text>
+<text x="520" y="430" font-size="15" text-anchor="middle">VPC에 연결</text>
+
+<rect x="715" y="230" width="690" height="320" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+<text x="740" y="262" font-size="19" font-weight="700" fill="#047857">Public Subnet  10.0.1.0/24</text>
+<rect x="880" y="285" width="495" height="240" rx="10" fill="#fff" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="900" y="314" font-size="18" font-weight="700" fill="#b91c1c">Security Group (인바운드)</text>
+<text x="900" y="358" font-size="16">TCP 80, 443 ← 0.0.0.0/0</text>
+<text x="900" y="432" font-size="16">TCP 22 ← 내 IP/32</text>
+<text x="900" y="500" font-size="16" fill="#4b5563">그 외 포트는 차단</text>
+<rect x="1130" y="332" width="225" height="170" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+<text x="1242" y="366" font-size="20" font-weight="700" text-anchor="middle">EC2 t3.micro</text>
+<text x="1242" y="394" font-size="16" text-anchor="middle">Ubuntu 26.04 LTS</text>
+<text x="1242" y="420" font-size="16" text-anchor="middle">Docker: Nginx :80, :443</text>
+<text x="1242" y="446" font-size="16" text-anchor="middle">퍼블릭 IP 자동 할당</text>
+<text x="1242" y="472" font-size="16" text-anchor="middle">EBS gp3 8GiB</text>
+
+<rect x="715" y="590" width="690" height="108" rx="10" fill="#fff" stroke="#4b5563" stroke-width="2"/>
+<text x="740" y="622" font-size="18" font-weight="700">Route Table (퍼블릭 서브넷에 연결)</text>
+<text x="740" y="652" font-size="16">10.0.0.0/16 → local (VPC 내부 통신)</text>
+<text x="740" y="680" font-size="16">0.0.0.0/0 → Internet Gateway (인터넷 통신)</text>
+<path d="M1060 590V552" stroke="#4b5563" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#g)"/>
+
+<path d="M270 270H380V340H423" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#b)"/>
+<text x="282" y="258" font-size="16" font-weight="700" fill="#1d4ed8">① HTTP(S)</text>
+<path d="M615 370H1127" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#b)"/>
+<text x="626" y="360" font-size="16" font-weight="700" fill="#1d4ed8">② 80, 443</text>
+<path d="M270 510H380V450H423" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#o)"/>
+<text x="282" y="540" font-size="16" font-weight="700" fill="#c2410c">SSH</text>
+<path d="M615 444H1127" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#o)"/>
+<text x="626" y="434" font-size="16" font-weight="700" fill="#c2410c">22</text>
+
+<text x="40" y="792" font-size="17"><tspan font-weight="700" fill="#1d4ed8">웹 요청</tspan>  외부 사용자 → Internet Gateway → 퍼블릭 서브넷 → Security Group(80, 443 허용) → EC2의 Nginx</text>
+<text x="40" y="824" font-size="17"><tspan font-weight="700">응답</tspan>  Nginx → Route Table의 0.0.0.0/0 경로 → Internet Gateway → 외부 사용자 (Security Group은 응답을 자동으로 허용)</text>
+<text x="40" y="856" font-size="17"><tspan font-weight="700">IAM</tspan>  위 자원을 만들고 삭제하는 권한을 제한하며, 웹 요청이 지나가는 경로에는 포함되지 않음</text>
+</svg>

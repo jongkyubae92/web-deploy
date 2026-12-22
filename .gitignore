@@ -1,0 +1,10 @@
+# 인증 정보
+*.pem
+*.ppk
+*-key
+*-key.pub
+.env
+.env.*
+
+# 개인 작업용 안내 (제출 대상 아님)
+GUIDE.md
